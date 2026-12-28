@@ -1,0 +1,52 @@
+@use "../../styles/tokens" as *;
+
+.billing {
+  max-width: 940px;
+  padding-block: 4rem 1rem;
+  font-family: $display;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  color: $haze;
+
+  &__studios {
+    font-size: 1.05rem;
+  }
+
+  &__stars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.75rem;
+    margin-top: 0.75rem;
+    color: $screen;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+  }
+
+  &__title {
+    color: $screen;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-block: 0.25rem 0.75rem;
+    text-wrap: balance;
+  }
+
+  &__credit {
+    display: inline-block;
+    margin: 0 0.55rem;
+  }
+
+  &__role {
+    font-size: 0.85rem;
+  }
+
+  &__name {
+    color: $screen;
+    font-size: 1.45rem;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-right: 0.3rem;
+  }
+}

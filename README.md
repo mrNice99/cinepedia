@@ -23,7 +23,7 @@ The CINEPEDIA App is a web application that allows users to search for movies an
 - React Router: For handling navigation within the app
 - Axios: For making HTTP requests to the movie API
 - React Query: For data fetching and caching
-- CSS: For styling the app
+- SCSS: For styling the app
 - The Movie Database (TMDb) API: For fetching movie data
 
 ## Installation

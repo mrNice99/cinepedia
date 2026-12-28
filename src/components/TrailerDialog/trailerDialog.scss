@@ -1,0 +1,28 @@
+@use "../../styles/tokens" as *;
+
+.trailer {
+  width: min(1100px, 94vw);
+  max-width: none;
+  margin: auto;
+  border: 0;
+  background: none;
+  color: $screen;
+
+  &::backdrop {
+    background: rgba(8, 5, 20, 0.92);
+  }
+
+  &__body {
+    display: grid;
+    justify-items: end;
+    gap: 0.75rem;
+  }
+
+  iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+    background: #000;
+  }
+}

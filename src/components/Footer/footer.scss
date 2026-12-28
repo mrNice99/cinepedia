@@ -1,105 +1,55 @@
-@import "/src/styles/index.scss";
+@use "../../styles/tokens" as *;
 
 .footer {
-  position: relative;
-  bottom: 0;
-  width: 100%;
-  background-color: $DarkBlue;
-  color: $white;
-  padding: 0.8rem;
-  display: flex;
-  flex-direction: column;
+  margin-top: 4rem;
+  padding-block: 3rem 2rem;
+  border-top: 1px solid $seam;
+  color: $haze;
+  font-size: 0.95rem;
 
-  .footer-social {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
+  &__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
 
-    p {
-      color: $white;
-      margin-bottom: 0.3rem;
-      font-size: 1rem;
-      font-weight: 600;
+    > div p {
+      max-width: 42ch;
     }
+  }
 
-    .footer-svg {
-      display: flex;
-      gap: 1.5rem;
-      margin-bottom: 0.2rem;
+  ul {
+    list-style: none;
+  }
 
-      a {
-        svg {
-          width: 24px;
-          height: 24px;
-          fill: $white;
-          transition: fill 0.3s ease;
-        }
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  a {
+    color: $screen;
+    text-underline-offset: 3px;
+  }
+
+  li a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__attribution {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 700px) {
+    &__grid {
+      grid-template-columns: 1fr 1fr;
+
+      > div {
+        grid-column: 1 / -1;
       }
-    }
-  }
-
-  .footer-contact {
-    p {
-      color: $white;
-      font-size: 1rem;
-      font-weight: 600;
-      text-align: center;
-
-      a {
-        color: $LightGreen;
-        text-decoration: none;
-        font-weight: 800;
-        &:hover {
-          text-decoration: underline;
-          color: $LightBlue;
-        }
-      }
-    }
-  }
-
-  .footer-links {
-    display: flex;
-    width: 60%;
-    margin: 0 auto;
-
-    a {
-      width: 15%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      margin: 0.3rem auto;
-      font-size: 1rem;
-      color: $lightGray;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 300;
-
-      &:hover {
-        text-decoration: underline;
-        color: $LightBlue;
-      }
-    }
-  }
-}
-
-@media (max-width: 1024px) {
-  .footer {
-    .footer-social p {
-      font-size: 0.8rem;
-    }
-    .footer-contact p {
-      font-size: 0.8rem;
-    }
-  }
-}
-
-@media (max-width: 480px) {
-  .footer {
-    text-align: center;
-    .footer-links {
-      width: 100%;
     }
   }
 }

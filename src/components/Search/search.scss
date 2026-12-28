@@ -1,56 +1,41 @@
-@import "../../styles/index.scss";
-
-.search-container {
-  display: flex;
-  align-items: center;
-  width: 250px;
-  height: 50px;
-  padding: 1rem;
-  border: 2px solid $LightBlue;
-  border-top: none;
-  border-left: none;
-  border-right: none;
-  background-color: transparent;
-}
-
-.search-icon {
-  margin-right: 10px;
-}
+@use "../../styles/tokens" as *;
 
 .search {
-  border: none;
-  outline: none;
-  background: transparent;
-  color: $white;
-  color: $LightBlue;
-  font-size: 1.3rem;
-  font-weight: 600;
-  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   width: 100%;
+  height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid $seam;
+  border-radius: 999px;
+  background: rgba($velvet-raised, 0.9);
 
-  &::placeholder {
-    color: $LightBlue;
-    font-size: 1.4rem;
-    font-weight: 300;
-    text-align: center;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .search-container {
-    width: 80%;
+  &:focus-within {
+    border-color: $marquee;
   }
 
   svg {
-    height: 1rem;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: $haze;
+    stroke-width: 2;
+    stroke-linecap: round;
   }
 
-  .search {
-    font-size: 1rem;
-  }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: $screen;
+    font: 400 1rem $body;
 
-  .search::placeholder {
-    font-size: 0.85rem;
-    font-weight: 300;
+    &::placeholder {
+      color: $haze;
+    }
   }
 }

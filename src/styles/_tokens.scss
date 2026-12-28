@@ -1,0 +1,13 @@
+// Variables only: this file emits no CSS, so any component can @use it.
+$velvet: #181230;
+$velvet-raised: #231b44;
+$seam: #3b3263;
+$screen: #f5f3fc;
+$haze: #ada6cb;
+$marquee: #ffc247;
+
+$display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+$body: "Sofia Sans", system-ui, sans-serif;
+
+$page-width: 1240px;
+$gutter: clamp(1rem, 4vw, 3rem);

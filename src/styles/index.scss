@@ -1,25 +1,191 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;600;800&display=swap");
+@use "./tokens" as *;
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-$DarkBlue: #0d253f;
-$LightBlue: #01b4e4;
-$LightGreen: #90cea1;
-$lightGray: #cccccc;
-$darkGray: #464646;
-$white: #fff;
-$Dark: #1a1a1a;
-$Red: #ff0000;
-$Purple: #600080;
+:root {
+  color-scheme: dark;
+  --header-height: 76px;
+}
 
-html {
-  font-family: "Noto Sans", sans-serif;
+@media (max-width: 700px) {
+  :root {
+    --header-height: 118px;
+  }
 }
 
 body {
-  background-color: $Dark;
+  background: $velvet;
+  color: $screen;
+  font: 400 1.0625rem/1.6 $body;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root,
+.app-container {
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+
+  > main {
+    flex: 1;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: $display;
+  font-weight: 800;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  margin-bottom: 1.25rem;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid $marquee;
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(#{$page-width} + 2 * #{$gutter});
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 1px solid rgba($screen, 0.35);
+  border-radius: 999px;
+  background: rgba($velvet, 0.55);
+  color: $screen;
+  font: 700 1rem $body;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $screen;
+  }
+
+  &--primary {
+    border-color: $marquee;
+    background: $marquee;
+    color: $velvet;
+
+    &:hover {
+      border-color: $screen;
+      background: $screen;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skeleton {
+  border-radius: 10px;
+  background: $velvet-raised;
+  animation: pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+// Short, centred message used for errors and empty results.
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: calc(var(--header-height) + 4rem) 1rem 5rem;
+  text-align: center;
+
+  h1,
+  h2 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin: 0;
+  }
+
+  p {
+    max-width: 46ch;
+    color: $haze;
+  }
+
+  &--inline {
+    padding-top: 2rem;
+  }
+}
+
+// Text pages: About and Support.
+.prose {
+  max-width: calc(68ch + 2 * #{$gutter});
+  margin-inline: auto;
+  padding: calc(var(--header-height) + 3rem) $gutter 5rem;
+
+  h1 {
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    margin: 3rem 0 0.75rem;
+  }
+
+  p {
+    margin-bottom: 1.1rem;
+    color: $haze;
+  }
+
+  strong {
+    color: $screen;
+  }
+
+  a {
+    color: $marquee;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,67 +1,31 @@
-import React, { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import Search from "../Search/Search";
 import "./navbar.scss";
 
 const NavBar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [prevScrollPos, setPrevScrollPos] = useState(window.pageYOffset);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollPos = window.pageYOffset;
-      const visible = prevScrollPos > currentScrollPos;
-
-      setPrevScrollPos(currentScrollPos);
-
-      if (visible) {
-        document.querySelector(".nav-bar").classList.remove("hidden");
-      } else {
-        document.querySelector(".nav-bar").classList.add("hidden");
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [prevScrollPos]);
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className={`nav-bar ${isMenuOpen ? "active" : ""}`}>
-      <div className="nav-left">
-        <NavLink to="/" className="nav-link cinepedia">
-          <p> Cinepedia</p>
-        </NavLink>
+    <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
+      <div className="wrap site-header__row">
+        <Link to="/" className="site-header__brand">
+          Cinepedia
+        </Link>
+        <Search />
+        <nav className="site-header__links">
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/support">Support</NavLink>
+        </nav>
       </div>
-      <div className={`nav-right ${isMenuOpen ? "active" : ""}`}>
-        <NavLink to="/" className="nav-link" onClick={closeMenu}>
-          Home
-        </NavLink>
-        <NavLink to="/about" className="nav-link" onClick={closeMenu}>
-          About
-        </NavLink>
-        <NavLink to="/support" className="nav-link" onClick={closeMenu}>
-          Support
-        </NavLink>
-      </div>
-      <div
-        className={`hamburger-menu ${isMenuOpen ? "open" : ""}`}
-        onClick={toggleMenu}
-      >
-        <div className={`bar ${isMenuOpen ? "open" : ""}`}></div>
-        <div className={`bar ${isMenuOpen ? "open" : ""}`}></div>
-        <div className={`bar ${isMenuOpen ? "open" : ""}`}></div>
-      </div>
-    </nav>
+    </header>
   );
 };
 
